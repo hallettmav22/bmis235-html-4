@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+  Author: Maverick Hallett
+  GU username: mhallett
+  Course: BMIS 235 - HTML-4 (Path 2: Full build)
+  Page: Decision Drills. Practice problems for every Ch. 7 and Ch. 11 decision.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Maverick Hallett">
+<title>ACCT 261 Final Prep | Decision Drills</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+
+<nav>
+    <span class="site-name">ACCT 261 FINAL PREP</span>
+    <a href="index.html">Home</a>
+    <a href="plan.html">Study Plan</a>
+    <a href="drills.html" class="here">Decision Drills</a>
+    <a href="quiz.html">Concept Quiz</a>
+</nav>
+
+<h1>Decision Drills</h1>
+<p class="tool-intro">Pick a decision type. Every problem has new numbers. Answer, check, and if you miss
+it you get one more try before the worked solution and the trap are shown.</p>
+
+<main class="tool">
+  <div class="dr-tabs" id="dr-tabs" role="tablist"></div>
+  <section class="tool-card" id="dr-problem"></section>
+
+  <section class="tool-card">
+    <h2>My record</h2>
+    <table class="dr-record">
+      <thead><tr><th>Type</th><th>Right</th><th>%</th><th>Streak</th></tr></thead>
+      <tbody id="dr-record"></tbody>
+    </table>
+    <p class="tool-small">Saved in this browser only. Mixed problems count toward their own type.</p>
+    <button type="button" class="tool-btn tool-ghost" id="dr-reset">Clear my record</button>
+  </section>
+</main>
+
+<footer>Built by Maverick Hallett &middot; BMIS 235</footer>
+<!-- AI piece (made with Claude): makes problems, checks answers, keeps my record -->
+<script src="drills.js"></script>
+</body>
+</html>
