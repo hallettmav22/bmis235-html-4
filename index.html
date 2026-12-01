@@ -2,146 +2,60 @@
 <!--
   Author: Maverick Hallett
   GU username: mhallett
-  Course: BMIS 235 - HTML-4 (Path 3: Full build)
-  Page: Home. A study planner that spreads work out before the due date instead of the night before.
+  Course: BMIS 235 - HTML-4 (Path 2: Full build)
+  Page: Home. My problem, my tools, and whether they worked.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Maverick Hallett">
-<title>Not the Night Before | Study Planner</title>
-
-<!-- the brand stylesheet both pages share -->
+<title>ACCT 261 Final Prep | Home</title>
 <link rel="stylesheet" href="styles.css">
-<!-- styles for the planner and Learn CSS pages (class colors live here) -->
 <link rel="stylesheet" href="tools.css">
 </head>
 <body>
 
 <nav>
-    <span class="site-name">NOT THE NIGHT BEFORE</span>
-    <a href="index.html" class="here">Planner</a>
-    <a href="learn.html">Learn CSS</a>
+    <span class="site-name">ACCT 261 FINAL PREP</span>
+    <a href="index.html" class="here">Home</a>
+    <a href="plan.html">Study Plan</a>
+    <a href="drills.html">Decision Drills</a>
+    <a href="quiz.html">Concept Quiz</a>
 </nav>
 
-<h1>Study Planner</h1>
-<p class="tool-intro">My problem: I keep doing work the night it's due. This planner maps my week,
-shows the open blocks between classes, and spreads every assignment out over the days
-<em>before</em> it's due, finishing a day early when it can.</p>
+<main class="tool home">
 
-<main class="tool">
-
-  <!-- ===== THIS WEEK ===== -->
-  <section class="tool-card">
-    <div class="pl-weekbar">
-      <button type="button" class="tool-btn tool-ghost" id="pl-prev" aria-label="Previous week">← Prev</button>
-      <h2 id="pl-week-label">This week</h2>
-      <button type="button" class="tool-btn tool-ghost" id="pl-next" aria-label="Next week">Next →</button>
-    </div>
-    <div class="pl-center"><button type="button" class="tool-link" id="pl-this">Back to this week</button></div>
-    <div class="pl-legend">
-      <span><i class="pl-key pl-key-class"></i> Class</span>
-      <span><i class="pl-key pl-key-session"></i> Planned work session</span>
-      <span><i class="pl-key pl-key-open"></i> Open block (45+ min)</span>
-    </div>
-    <p class="pl-swipe">Swipe sideways to see the whole week.</p>
-    <div class="pl-scroll"><div class="pl-grid" id="pl-grid"></div></div>
-    <details class="tool-how">
-      <summary>How this page works: one stylesheet, every class color</summary>
-      <p>Every ACCT 261 block on this map, in the list and in the editor gets its color from
-      <strong>one rule</strong> in <code>tools.css</code>: <code>.c-acct { background: #D9822B; }</code>.
-      The blocks just carry <code>class="c-acct"</code>. Change that one rule and every ACCT block on
-      the page changes. That's the same reason one <code>styles.css</code> can brand both pages of this site.
-      <a href="learn.html">Try it in Learn CSS →</a></p>
-    </details>
+  <!-- THE PROBLEM: my three lines, in my own words -->
+  <section class="tool-card problem">
+    <h1>The Problem</h1>
+    <p><b>The problem:</b> I want to study more efficiently for my upcoming ACCT 261 final.</p>
+    <p><b>How I know it's real:</b> I got a 71 and a 79 on my last two exams, so something is clearly not working.</p>
+    <p><b>What "fixed" looks like:</b> I get at least an 85 or higher on the final.</p>
   </section>
 
-  <div class="pl-two">
-    <!-- ===== UP NEXT ===== -->
-    <section class="tool-card">
-      <h2>Up next</h2>
-      <div id="pl-upnext"></div>
-    </section>
-
-    <!-- ===== ADD WORK ===== -->
-    <section class="tool-card">
-      <h2>Add an assignment</h2>
-      <form id="pl-form" class="pl-form">
-        <label for="pl-cls">Class</label>
-        <select id="pl-cls"></select>
-
-        <label for="pl-name">What is it?</label>
-        <input id="pl-name" type="text" placeholder="e.g. Chapter 12 homework" autocomplete="off">
-
-        <label class="pl-check"><input id="pl-weekly" type="checkbox"> Repeats every week</label>
-
-        <div id="pl-date-wrap">
-          <label for="pl-date">Due date</label>
-          <input id="pl-date" type="date">
-        </div>
-        <div id="pl-dow-wrap" hidden>
-          <label for="pl-dow">Due every</label>
-          <select id="pl-dow">
-            <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option>
-            <option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option>
-            <option value="6">Saturday</option>
-          </select>
-        </div>
-
-        <label for="pl-time">Due time</label>
-        <input id="pl-time" type="time" value="23:59">
-
-        <label for="pl-hours">About how many hours will it take?</label>
-        <input id="pl-hours" type="number" min="0.5" step="0.5" value="2">
-
-        <button type="submit" class="tool-btn">Spread it out</button>
-        <span class="tool-small" id="pl-form-msg" aria-live="polite"></span>
-      </form>
-      <details class="tool-how">
-        <summary>How this page works: labels and inputs</summary>
-        <p>Each box is an <code>&lt;input&gt;</code> with a <code>&lt;label for="…"&gt;</code> whose
-        <code>for</code> matches the input's <code>id</code>. Click a label and the cursor jumps into
-        its box. It's the same idea as a link's <code>href</code> pointing at a file: one name has to
-        match another <strong>exactly</strong>.</p>
-      </details>
-    </section>
-  </div>
-
-  <!-- ===== ASSIGNMENTS ===== -->
+  <!-- MY TOOLS -->
   <section class="tool-card">
-    <h2>All assignments</h2>
-    <div id="pl-assignments"></div>
+    <h2>My Tools</h2>
+    <ul class="home-tools">
+      <li><a href="plan.html">Study Plan</a>: spreads every topic on the study guide over the days before the final, with a review two days later, so I'm not cramming the night before.</li>
+      <li><a href="drills.html">Decision Drills</a>: endless practice problems with new numbers for every Chapter 7 and 11 decision, checked right away, with the trap in each one pointed out.</li>
+      <li><a href="quiz.html">Concept Quiz</a>: one question at a time on relevant costs and ESG, straight from the study guide, so I can redo only the ones I miss.</li>
+    </ul>
   </section>
 
-  <!-- ===== MY WEEK ===== -->
-  <section class="tool-card">
-    <details>
-      <summary class="pl-summary">My week: class times and settings</summary>
-      <div class="pl-settings">
-        <label>Start work at <input id="pl-start" type="time"></label>
-        <label>Stop by <input id="pl-end" type="time"></label>
-        <label>Max hours of work a day <input id="pl-max" type="number" min="1" max="12" step="1"></label>
-      </div>
-      <div id="pl-editor"></div>
-      <p class="tool-small">The planner keeps 10 minutes free before and after every class.
-      Everything you add here is saved in this browser only. Other visitors don't see it.</p>
-      <button type="button" class="tool-btn tool-ghost" id="pl-reset">Reset to my default schedule</button>
-    </details>
-    <details class="tool-how">
-      <summary>How this page works: head vs body</summary>
-      <p>Everything you can see is inside <code>&lt;body&gt;</code>. The <code>&lt;head&gt;</code> holds
-      things you don't see on the page: the <code>&lt;title&gt;</code> ("Not the Night Before | Study Planner",
-      shown on the browser tab) and the two <code>&lt;link&gt;</code> lines that load
-      <code>styles.css</code> and <code>tools.css</code>.</p>
-    </details>
+  <!-- DID IT WORK? my own words, written after I use the tools -->
+  <section class="tool-card did-it-work">
+    <h2>Did It Work?</h2>
+    <p><b>How I used it:</b> <span class="todo">(I'll write this after studying with the tools.)</span></p>
+    <p><b>Did it fix the problem? How do I know:</b> <span class="todo">(I'll write this after the final.)</span></p>
+    <p><b>Tested by (classmate's first name), and what I changed:</b> <span class="todo">(I'll write this after a classmate tries it.)</span></p>
+    <p><b>What I decided vs what AI built:</b> <span class="todo">(I'll write this in my own words.)</span></p>
   </section>
 
 </main>
 
 <footer>Built by Maverick Hallett &middot; BMIS 235</footer>
 
-<!-- AI piece (made with Claude): the scheduler and the week map -->
-<script src="planner.js"></script>
 </body>
 </html>
