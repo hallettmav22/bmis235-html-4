@@ -3,10 +3,13 @@
    Author: Maverick Hallett (mhallett) · BMIS 235 HTML-4
    AI piece (made with Claude). What it does:
    - I enter the exam date and how long I can study each day.
-   - It spreads the study guide's 8 topics over the days before the exam,
+   - It starts 7 days before the exam (my plan: start a week out instead
+     of the two nights before) and spreads the study guide's 8 topics,
      one new topic at a time, and brings each topic back two days later
      for a quick review (spaced practice), so nothing gets crammed.
-   - The last days are mixed, exam-style practice.
+   - A short concept quiz every day, because conceptual questions are
+     what I missed most. The last days are mixed, exam-style practice,
+     and the last day is at least 3 hours.
    - Each task links straight to the drill or quiz it needs, and I can
      check tasks off. Everything saves in this browser only.
    ===================================================================== */
@@ -34,8 +37,10 @@
   ];
   function topic(id) { return TOPICS.filter(function (t) { return t.id === id; })[0]; }
 
-  var KEY = 'acctPlan-v1';
-  var S = { exam: '', mins: 60, done: {} };
+  var KEY = 'acctPlan-v2';
+  var S = { exam: '', mins: 90, done: {} };
+  var LEAD = 7;          // start studying this many days before the exam
+  var LAST_DAY_MIN = 180; // the last day gets at least 3 hours
   try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) S = saved; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -49,9 +54,10 @@
   /* ---------- build the plan ---------- */
   function build() {
     var exam = parse(S.exam);
-    var t0 = today();
+    if (Math.round((exam - today()) / 86400000) < 1) return { error: 'Pick an exam date after today.' };
+    var t0 = addDays(exam, -LEAD);
+    if (t0 < today()) t0 = today();
     var n = Math.round((exam - t0) / 86400000);   // study days before exam day
-    if (n < 1) return { error: 'Pick an exam date after today.' };
 
     var learnDays = n >= 10 ? 8 : Math.max(1, n - 2 >= 4 ? n - 2 : Math.ceil(n / 2));
     var perDay = Math.ceil(TOPICS.length / learnDays);
@@ -68,6 +74,9 @@
             (t.drill.indexOf('quiz') === 0 ? ' until you score 90%+' : ' until you get 3 in a row right'), link: t.drill, topic: t.id });
           learned.push({ id: t.id, day: i });
         });
+        if (newTopics.some(function (t) { return t.id !== 'relevant' && t.id !== 'esg'; })) {
+          tasks.push({ kind: 'Concepts', text: 'Concept quiz: 8 questions, then read the reason on every miss', link: 'quiz.html#all' });
+        }
         // spaced review: a topic learned 2 days ago comes back
         learned.filter(function (l) { return l.day === i - 2; }).forEach(function (l) {
           var t = topic(l.id);
@@ -76,12 +85,14 @@
       } else {
         var left = n - i;
         if (left === 1) {
-          tasks.push({ kind: 'Exam prep', text: 'Concept quiz: everything. Then redo the ones you missed', link: 'quiz.html#all' });
-          tasks.push({ kind: 'Exam prep', text: 'Mixed drills: 4 problems, then stop. Get some sleep', link: 'drills.html#mixed' });
+          tasks.push({ kind: 'Exam prep', text: 'Concept quiz: everything. Then redo the ones you missed until you get them all', link: 'quiz.html#all' });
+          tasks.push({ kind: 'Exam prep', text: 'Reread the whole study guide, especially the parts behind the questions you missed', topic: 'all' });
+          tasks.push({ kind: 'Exam prep', text: 'Mixed drills: 8 problems, exam style (no notes)', link: 'drills.html#mixed' });
+          tasks.push({ kind: 'Exam prep', text: 'Redo 2 of your weakest drill type from "My record", then stop and sleep', link: 'drills.html' });
         } else {
           tasks.push({ kind: 'Mixed', text: 'Mixed drills: 6 problems, exam style (no notes)', link: 'drills.html#mixed' });
           tasks.push({ kind: 'Mixed', text: 'Check "My record" on the drills page and do 2 of your weakest type', link: 'drills.html' });
-          if (left % 2 === 0) tasks.push({ kind: 'Mixed', text: 'Concept quiz: relevant costs + ESG', link: 'quiz.html#all' });
+          tasks.push({ kind: 'Concepts', text: 'Concept quiz: everything, then redo the ones you missed', link: 'quiz.html#all' });
         }
       }
       days.push({ date: date, key: dkey(date), tasks: tasks });
@@ -98,11 +109,15 @@
     var P = build();
     if (P.error) { out.innerHTML = '<p class="tool-warn">' + P.error + '</p>'; $('pl-progress').textContent = ''; return; }
     var total = 0, doneCount = 0, html = '';
-    if (P.crammed) html += '<p class="tool-warn">Only ' + P.n + ' day' + (P.n === 1 ? '' : 's') + ' left, so some days cover more than one topic. Start with today\'s list.</p>';
+    if (P.n < LEAD) html += '<p class="tool-warn">Only ' + P.n + ' day' + (P.n === 1 ? '' : 's') + ' left instead of 7, so some days cover more than one topic. Start with today\'s list.</p>';
+    else if (P.days[0].key !== dkey(today())) html += '<p class="tool-empty">Your plan starts ' + pretty(P.days[0].date) + ', 7 days before the final.</p>';
     var tkey = dkey(today());
-    P.days.forEach(function (d) {
-      var mins = Math.max(15, Math.round(S.mins / Math.max(1, d.tasks.length) / 5) * 5);
-      html += '<div class="pl-day' + (d.key === tkey ? ' is-today' : '') + '"><h3>' + pretty(d.date) + (d.key === tkey ? ' · Today' : '') + '</h3><ul>';
+    P.days.forEach(function (d, di) {
+      var last = di === P.days.length - 1;
+      var dayMin = last ? Math.max(LAST_DAY_MIN, S.mins) : S.mins;
+      var mins = Math.max(15, Math.round(dayMin / Math.max(1, d.tasks.length) / 5) * 5);
+      html += '<div class="pl-day' + (d.key === tkey ? ' is-today' : '') + (last ? ' is-last' : '') + '"><h3>' + pretty(d.date) + (d.key === tkey ? ' · Today' : '') +
+        ' <span class="tool-small">· ' + (dayMin / 60).toFixed(1).replace('.0', '') + ' hours' + (last ? ' (last day: go longer)' : '') + '</span></h3><ul>';
       d.tasks.forEach(function (t, i) {
         var id = S.exam + '|' + d.key + '|' + i;
         var done = !!S.done[id];

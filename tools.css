@@ -158,6 +158,8 @@
 .k-review { background: #A97F22; }
 .k-mixed { background: #6A4C93; }
 .k-examprep { background: #C2185B; }
+.k-concepts { background: #0F766E; }
+.pl-day.is-last { border: 2px solid #C2185B; }
 
 /* =====================================================================
    DECISION DRILLS + QUIZ
