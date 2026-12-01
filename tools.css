@@ -90,6 +90,7 @@
 
 .did-it-work { border-top: 6px solid #1F2A44; }
 .todo { color: #9CA3AF; font-style: italic; }
+.did-it-work h3 { color: #1F2A44; margin: 18px 0 4px 0; font-size: 19px; }
 
 /* =====================================================================
    STUDY PLAN
