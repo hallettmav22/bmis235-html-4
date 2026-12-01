@@ -25,7 +25,7 @@
 </nav>
 
 <h1>Study Plan</h1>
-<p class="tool-intro">Enter the date of your final. The plan starts 7 days out, gives you new topics each day,
+<p class="tool-intro">Enter the date of your final. The plan starts 7 days out (or however many days you choose), gives you new topics each day,
 brings each one back two days later for a review, quizzes you on concepts every day, and finishes with
 mixed, exam-style practice. Aim for 1.5+ hours a day and 3+ hours the last day.</p>
 
@@ -33,6 +33,7 @@ mixed, exam-style practice. Aim for 1.5+ hours a day and 3+ hours the last day.<
   <section class="tool-card">
     <form id="pl-form" class="tool-form">
       <label>Final exam date <input id="pl-exam" type="date" required></label>
+      <label>Start this many days before <input id="pl-lead" type="number" min="2" max="21" step="1" value="7"></label>
       <label>Minutes I can study a day <input id="pl-mins" type="number" min="30" max="300" step="15" value="90"></label>
       <button type="submit" class="tool-btn">Build my plan</button>
     </form>

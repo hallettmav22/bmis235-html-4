@@ -3,7 +3,7 @@
    Author: Maverick Hallett (mhallett) · BMIS 235 HTML-4
    AI piece (made with Claude). What it does:
    - I enter the exam date and how long I can study each day.
-   - It starts 7 days before the exam (my plan: start a week out instead
+   - It starts 7 days before the exam by default (I can change that) (my plan: start a week out instead
      of the two nights before) and spreads the study guide's 8 topics,
      one new topic at a time, and brings each topic back two days later
      for a quick review (spaced practice), so nothing gets crammed.
@@ -39,7 +39,8 @@
 
   var KEY = 'acctPlan-v2';
   var S = { exam: '', mins: 90, done: {} };
-  var LEAD = 7;          // start studying this many days before the exam
+  // how many days before the exam to start (7 by default; Zach suggested letting students change it)
+  if (!S.lead) S.lead = 7;
   var LAST_DAY_MIN = 180; // the last day gets at least 3 hours
   try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) S = saved; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -55,7 +56,7 @@
   function build() {
     var exam = parse(S.exam);
     if (Math.round((exam - today()) / 86400000) < 1) return { error: 'Pick an exam date after today.' };
-    var t0 = addDays(exam, -LEAD);
+    var t0 = addDays(exam, -S.lead);
     if (t0 < today()) t0 = today();
     var n = Math.round((exam - t0) / 86400000);   // study days before exam day
 
@@ -104,13 +105,14 @@
   function render() {
     $('pl-exam').value = S.exam;
     $('pl-mins').value = S.mins;
+    $('pl-lead').value = S.lead;
     var out = $('pl-out');
     if (!S.exam) { out.innerHTML = '<p class="tool-empty">Enter your final exam date to build your plan.</p>'; $('pl-progress').textContent = ''; return; }
     var P = build();
     if (P.error) { out.innerHTML = '<p class="tool-warn">' + P.error + '</p>'; $('pl-progress').textContent = ''; return; }
     var total = 0, doneCount = 0, html = '';
-    if (P.n < LEAD) html += '<p class="tool-warn">Only ' + P.n + ' day' + (P.n === 1 ? '' : 's') + ' left instead of 7, so some days cover more than one topic. Start with today\'s list.</p>';
-    else if (P.days[0].key !== dkey(today())) html += '<p class="tool-empty">Your plan starts ' + pretty(P.days[0].date) + ', 7 days before the final.</p>';
+    if (P.n < S.lead) html += '<p class="tool-warn">Only ' + P.n + ' day' + (P.n === 1 ? '' : 's') + ' left instead of ' + S.lead + ', so some days cover more than one topic. Start with today\'s list.</p>';
+    else if (P.days[0].key !== dkey(today())) html += '<p class="tool-empty">Your plan starts ' + pretty(P.days[0].date) + ', ' + S.lead + ' days before the final.</p>';
     var tkey = dkey(today());
     P.days.forEach(function (d, di) {
       var last = di === P.days.length - 1;
@@ -143,7 +145,8 @@
   $('pl-form').addEventListener('submit', function (e) {
     e.preventDefault();
     S.exam = $('pl-exam').value;
-    S.mins = Math.max(15, Number($('pl-mins').value) || 60);
+    S.mins = Math.max(15, Number($('pl-mins').value) || 90);
+    S.lead = Math.min(21, Math.max(2, Math.round(Number($('pl-lead').value)) || 7));
     save(); render();
   });
 
