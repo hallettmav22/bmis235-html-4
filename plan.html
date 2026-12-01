@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  Author: Maverick Hallett
+  GU username: mhallett
+  Course: BMIS 235 - HTML-4 (Path 2: Full build)
+  Page: Study Plan. Spreads the final's topics over the days before the exam.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Maverick Hallett">
+<title>ACCT 261 Final Prep | Study Plan</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+
+<nav>
+    <span class="site-name">ACCT 261 FINAL PREP</span>
+    <a href="index.html">Home</a>
+    <a href="plan.html" class="here">Study Plan</a>
+    <a href="drills.html">Decision Drills</a>
+    <a href="quiz.html">Concept Quiz</a>
+</nav>
+
+<h1>Study Plan</h1>
+<p class="tool-intro">Enter the date of your final. The plan gives you one new topic a day, brings it back
+two days later for a quick review, and finishes with mixed, exam-style practice.</p>
+
+<main class="tool">
+  <section class="tool-card">
+    <form id="pl-form" class="tool-form">
+      <label>Final exam date <input id="pl-exam" type="date" required></label>
+      <label>Minutes I can study a day <input id="pl-mins" type="number" min="15" max="300" step="15" value="60"></label>
+      <button type="submit" class="tool-btn">Build my plan</button>
+    </form>
+    <p class="tool-small" id="pl-progress" aria-live="polite"></p>
+  </section>
+
+  <section id="pl-out"></section>
+
+  <details class="tool-card">
+    <summary class="tool-summary">Rather listen? Get a NotebookLM prompt for any topic</summary>
+    <label for="ls-topic">Topic</label>
+    <select id="ls-topic"></select>
+    <textarea id="ls-out" rows="6" readonly aria-label="NotebookLM prompt"></textarea>
+    <button type="button" class="tool-btn" id="ls-copy">Copy prompt</button>
+    <span class="tool-small" id="ls-msg"></span>
+    <p class="tool-small">In NotebookLM, upload the study guide PDF first, then paste this into the Audio Overview customize box.</p>
+  </details>
+  <p class="tool-small tool-center">Your plan and check marks are saved in this browser only.</p>
+</main>
+
+<footer>Built by Maverick Hallett &middot; BMIS 235</footer>
+<!-- AI piece (made with Claude): builds the plan and saves check marks -->
+<script src="plan.js"></script>
+</body>
+</html>
